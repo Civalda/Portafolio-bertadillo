@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Valeria Bertadillo</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400&family=Krona+One&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR Y FUENTES --- */
+        :root {
+            --verde-lima: #98c900; 
+            --magenta: #c400b4; 
+            --morado-oscuro: #4b0055; 
+            --azul-oscuro: #290055;
+            --oliva: #4b5500;
+            --gris-claro: #cccccc;
+            --blanco: #ffffff;
+            --negro: #000000;
+            
+            --fuente-titulos: 'Krona One', sans-serif;
+            --fuente-texto: 'Kanit', sans-serif;
+        }
+
+        /* --- TRUCO MODO OSCURO (SIN JS) --- */
+        .dark-mode-checkbox { display: none; } 
+
+        body:has(.dark-mode-checkbox:checked) {
+            --blanco: #121212; 
+            --negro: #f1f1f1; 
+        }
+
+        /* --- RESETEO BÁSICO --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--fuente-texto);
+            background-color: var(--blanco);
+            color: var(--negro);
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        section { scroll-margin-top: 120px; }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            background-color: var(--magenta);
+            margin: 20px auto;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 50px;
+            padding: 15px 0;
+            position: sticky; 
+            top: 15px; 
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .navbar nav {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 70px 0 40px; 
+            position: relative;
+        }
+
+        .navbar a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover { color: var(--verde-lima); }
+
+        /* --- BOTÓN MODO OSCURO --- */
+        .theme-btn {
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            z-index: 20; 
+            user-select: none;
+        }
+
+        .theme-btn::before {
+            content: '🌙';
+            font-size: 24px; 
+            display: block;
+        }
+
+        body:has(.dark-mode-checkbox:checked) .theme-btn::before {
+            content: '☀️';
+        }
+
+        .theme-btn:hover { transform: translateY(-50%) scale(1.2); }
+
+        /* --- LOGO --- */
+        .circle-nav {
+            width: 70px;
+            height: 70px;
+            background-color: var(--verde-lima);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #ffffff; 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 15;
+        }
+
+        .circle-nav img {
+            width: 85%; 
+            height: 85%;
+            object-fit: contain; 
+        }
+
+        /* --- SECCIÓN INICIO --- */
+        .section-inicio { text-align: center; padding: 20px; }
+
+        .section-inicio h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 32px;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .linea-divisoria {
+            width: 80%; max-width: 900px;
+            margin: 0 auto 30px auto;
+            border: 1px solid var(--negro);
+        }
+
+        .contenedor-verde {
+            background-color: var(--verde-lima);
+            width: 90%; max-width: 1000px;
+            height: 480px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .nota-gris {
+            width: 220px; 
+            height: 220px;
+            background-color: #ffffff; 
+            position: absolute;
+            box-shadow: 2px 4px 15px rgba(0,0,0,0.3);
+            padding: 10px; 
+        }
+
+        .nota-gris img { width: 100%; height: 100%; object-fit: cover; }
+
+        .nota-gris::before, .nota-color::before {
+            content: '';
+            position: absolute;
+            width: 60px; height: 20px;
+            background-color: var(--magenta);
+            top: -10px; left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nota-1 { top: 20px; left: 60px; transform: rotate(-8deg); }
+        .nota-2 { top: 220px; left: 300px; transform: rotate(6deg); }
+        .nota-3 { top: 30px; left: 560px; transform: rotate(10deg); }
+        .nota-4 { top: 210px; left: 760px; transform: rotate(-6deg); }
+
+        /* --- SECCIÓN ACERCA DE MI --- */
+        .section-acerca { padding: 60px 20px; }
+
+        .contenido-acerca {
+            display: flex; justify-content: center; align-items: center;
+            gap: 50px; max-width: 1000px; margin: 0 auto;
+        }
+
+        .texto-acerca { flex: 1; }
+
+        .texto-acerca h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 36px; margin-bottom: 20px; text-align: center;
+        }
+
+        .texto-acerca p { font-size: 16px; line-height: 1.5; text-align: justify; }
+
+        .imagen-acerca img {
+            width: 350px; height: auto; max-height: 500px;
+            border-radius: 5px; object-fit: cover;
+        }
+
+        /* --- SECCIÓN PORTAFOLIO --- */
+        .section-portafolio { padding: 40px 20px; }
+
+        .contenedor-verde-portafolio {
+            background-color: var(--verde-lima);
+            width: 90%; max-width: 1000px;
+            height: 500px; margin: 0 auto; position: relative;
+        }
+
+        .nota-color {
+            width: 180px; height: 180px;
+            position: absolute;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: #ffffff; 
+            font-family: var(--fuente-texto); font-size: 18px;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s;
+            text-decoration: none; 
+        }
+
+        .nota-color:hover {
+            filter: brightness(1.2);
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 5;
+        }
+
+        .nota-azul { background-color: var(--azul-oscuro); top: 60px; left: 100px; transform: rotate(-8deg); }
+        .nota-magenta { background-color: var(--magenta); top: 80px; left: 410px; transform: rotate(4deg); }
+        .nota-oliva { background-color: var(--oliva); top: 50px; left: 720px; transform: rotate(12deg); }
+        .nota-oliva-oscuro { background-color: #2e3a00; top: 260px; left: 260px; transform: rotate(-5deg); }
+        .nota-azul-oscuro { background-color: #2b004b; top: 250px; left: 580px; transform: rotate(8deg); }
+
+        /* --- GALERÍAS CSS (SIN JS) --- */
+        .galeria-overlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .galeria-overlay:target { display: block; }
+
+        .galeria-overlay h2 {
+            color: #ffffff;
+            font-family: var(--fuente-titulos);
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .cerrar-galeria {
+            position: fixed;
+            top: 20px; right: 40px;
+            color: #ffffff;
+            font-size: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            z-index: 2001;
+        }
+
+        .cerrar-galeria:hover { color: var(--magenta); }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .grid-galeria img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .grid-galeria img:hover {
+            transform: scale(1.05);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* --- SECCIÓN CONTACTO --- */
+        .section-contacto { padding: 60px 20px; }
+
+        .contenido-contacto {
+            display: flex; max-width: 1000px; margin: 0 auto; gap: 50px;
+        }
+
+        .info-contacto { flex: 1; }
+
+        .info-contacto h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 36px; margin-bottom: 40px;
+        }
+
+        .dato-contacto { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+
+        .icono-gris {
+            width: 40px; height: 40px;
+            background-color: var(--gris-claro);
+            border-radius: 50%; flex-shrink: 0;
+        }
+
+        .formulario-contacto { flex: 1.5; }
+
+        .fila { display: flex; gap: 20px; }
+
+        .campo { display: flex; flex-direction: column; margin-bottom: 15px; width: 100%; }
+
+        .campo label { font-size: 12px; margin-bottom: 5px; font-weight: bold; }
+
+        .campo input, .campo textarea {
+            background-color: var(--morado-oscuro);
+            border: none; border-radius: 20px; padding: 15px;
+            color: #ffffff; font-family: var(--fuente-texto); outline: none;
+        }
+
+        .campo textarea { border-radius: 20px; resize: none; }
+
+        button[type="submit"] {
+            background-color: var(--verde-lima); border: none; border-radius: 30px;
+            padding: 15px 30px; width: 100%; font-family: var(--fuente-texto);
+            font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s;
+            color: #000000; 
+        }
+
+        button[type="submit"]:hover { background-color: #b5ed00; }
+
+        /* --- RESPONSIVE (Móviles y Zoom) --- */
+        @media (max-width: 768px) {
+            .navbar {
+                position: sticky; top: 0; width: 100%; margin: 0;
+                border-radius: 0 0 20px 20px; padding: 10px 0;
+            }
+            .navbar nav { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 0 10px; }
+            
+            .circle-nav { 
+                display: flex; position: static; transform: none; width: 45px; height: 45px; order: -1; 
+            }
+            
+            .theme-btn { 
+                position: static; 
+                transform: none; 
+            }
+            .theme-btn::before {
+                font-size: 20px; 
+            }
+            .theme-btn:hover { transform: scale(1.2); }
+
+            .section-inicio h1 { font-size: 24px; }
+            .texto-acerca h2, .info-contacto h2 { font-size: 28px; }
+
+            .contenido-acerca, .contenido-contacto { flex-direction: column; text-align: center; }
+            .texto-acerca p { text-align: left; }
+            .imagen-acerca img { width: 100%; max-width: 350px; }
+
+            .contenedor-verde, .contenedor-verde-portafolio { height: auto; padding: 30px 10px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+            .nota-gris, .nota-color { position: relative; top: auto; left: auto; transform: rotate(0deg) !important; margin: 0 auto; }
+            .nota-gris { width: 90%; max-width: 280px; height: 280px; }
+            .nota-color { width: 85%; max-width: 260px; height: 120px; }
+
+            .fila { flex-direction: column; gap: 0; }
+            .dato-contacto { justify-content: center; }
+            .cerrar-galeria { top: 10px; right: 20px; font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CHECKBOX PARA EL MODO OSCURO -->
+    <input type="checkbox" id="dark-mode-toggle" class="dark-mode-checkbox">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar">
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#acerca">Acerca de mi</a>
+            
+            <div class="circle-nav">
+                <img src="https://i.imgur.com/DIwq1A0.png" alt="Logo Valeria">
+            </div>
+            
+            <a href="#portafolio">portafolio</a>
+            <a href="#contacto">contacto</a>
+            
+            <label for="dark-mode-toggle" class="theme-btn" title="Cambiar tema"></label>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="section-inicio">
+        <h1>MI PORTAFOLIO DE<br>TRABAJO<br>VALERIA BERTADILLO</h1>
+        <hr class="linea-divisoria">
+        <div class="contenedor-verde">
+            <div class="nota-gris nota-1"><img src="https://i.imgur.com/IKecslv.jpeg" alt="Trabajo 1"></div>
+            <div class="nota-gris nota-2"><img src="https://i.imgur.com/iwXGsZO.jpeg" alt="Trabajo 2"></div>
+            <div class="nota-gris nota-3"><img src="https://i.imgur.com/d0A1AHt.jpeg" alt="Trabajo 3"></div>
+            <div class="nota-gris nota-4"><img src="https://i.imgur.com/9TeIAm6.jpeg" alt="Trabajo 4"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN ACERCA DE MI -->
+    <section id="acerca" class="section-acerca">
+        <div class="contenido-acerca">
+            <div class="texto-acerca">
+                <h2>ACERCA DE MI</h2>
+                <p>
+                    Soy Valeria Bertadillo tengo 20 años, actualmente estoy cursando el quinto semestre de la carrera de diseño grafico en la Universidad Autónoma del Estado de Morelos, he realizado varios trabajos a lo largo de la carrera y me gustaría que a través de este portafolio puedan ver un poco de lo que amo hacer.<br><br>
+                    He usado diferentes programas como Photoshop, Illustrator, InDesign, Krita etc. Aunque actualmente todo es digital tambien me gusta hacer manualidades y accesorios artesanales.
+                </p>
+            </div>
+            <div class="imagen-acerca">
+                <img src="https://i.imgur.com/tR9mg9N.jpeg" alt="Valeria Bertadillo">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PORTAFOLIO -->
+    <section id="portafolio" class="section-portafolio">
+        <div class="contenedor-verde-portafolio">
+            <a href="#galeria-dibujos" class="nota-color nota-azul"><span>Dibujos</span></a>
+            <a href="#galeria-infografias" class="nota-color nota-magenta"><span>Infografias</span></a>
+            <a href="#galeria-empaques" class="nota-color nota-oliva"><span>Etiqueta y<br>empaque</span></a>
+            <a href="#galeria-disenos" class="nota-color nota-oliva-oscuro"><span>Diseños</span></a>
+            <a href="#galeria-accesorios" class="nota-color nota-azul-oscuro"><span>Accesorios</span></a>
+        </div>
+    </section>
+
+    <!-- VENTANAS DE GALERÍA -->
+    <div id="galeria-dibujos" class="galeria-overlay">
+        <a href="#portafolio" class="cerrar-galeria">&times;</a>
+        <h2>Dibujos</h2>
+        <div class="grid-galeria">
+            <img src="https://i.imgur.com/JOHUMsy.jpeg" alt="Dibujo 1">
+            <img src="https://i.imgur.com/iwXGsZO.jpeg" alt="Dibujo 2">
+            <img src="https://i.imgur.com/gymrzh9.jpeg" alt="Dibujo 3">
+            <img src="https://i.imgur.com/Zois8ZD.jpeg" alt="Dibujo 4">
+            <img src="https://i.imgur.com/eydrku1.jpeg" alt="Dibujo 5">
+            <img src="https://i.imgur.com/CU1q5xR.jpeg" alt="Dibujo 6">
+            <img src="https://i.imgur.com/OKLkIYm.jpeg" alt="Dibujo 7">
+            <img src="https://i.imgur.com/jMHXR8Q.jpeg" alt="Dibujo 8">
+        </div>
+    </div>
+
+    <div id="galeria-infografias" class="galeria-overlay">
+        <a href="#portafolio" class="cerrar-galeria">&times;</a>
+        <h2>Infografías</h2>
+        <div class="grid-galeria">
+            <img src="https://i.imgur.com/J6lCQW5.jpeg" alt="Infografia 1">
+            <img src="https://i.imgur.com/qMk0FZ4.jpeg" alt="Infografia 2">
+            <img src="https://i.imgur.com/8z8j3Wn.jpeg" alt="Infografia 3">
+        </div>
+    </div>
+
+    <div id="galeria-empaques" class="galeria-overlay">
+        <a href="#portafolio" class="cerrar-galeria">&times;</a>
+        <h2>Etiqueta y Empaque</h2>
+        <div class="grid-galeria">
+            <img src="https://i.imgur.com/d0A1AHt.jpeg" alt="Empaque 1">
+            <img src="https://i.imgur.com/w53bIJ7.jpeg" alt="Empaque 2">
+            <img src="https://i.imgur.com/lNLrlHP.jpeg" alt="Empaque 3">
+        </div>
+    </div>
+
+    <div id="galeria-disenos" class="galeria-overlay">
+        <a href="#portafolio" class="cerrar-galeria">&times;</a>
+        <h2>Diseños</h2>
+        <div class="grid-galeria">
+            <img src="https://i.imgur.com/9TeIAm6.jpeg" alt="Diseño 1">
+            <img src="https://i.imgur.com/wt3WeS0.jpeg" alt="Diseño 2">
+            <img src="https://i.imgur.com/G1BxdM2.jpeg" alt="Diseño 3">
+        </div>
+    </div>
+
+    <div id="galeria-accesorios" class="galeria-overlay">
+        <a href="#portafolio" class="cerrar-galeria">&times;</a>
+        <h2>Accesorios</h2>
+        <div class="grid-galeria">
+            <img src="https://i.imgur.com/FwLVdKU.jpeg" alt="Accesorio 1">
+            <img src="https://i.imgur.com/7QTCko7.jpeg" alt="Accesorio 2">
+            <img src="https://i.imgur.com/IKecslv.jpeg" alt="Accesorio 3">
+            <img src="https://i.imgur.com/qoGiJoP.jpeg" alt="Accesorio 4">
+            <img src="https://i.imgur.com/yPwaV2r.jpeg" alt="Accesorio 5">
+            <img src="https://i.imgur.com/4Fb5lJy.jpeg" alt="Accesorio 6">
+        </div>
+    </div>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="section-contacto">
+        <div class="contenido-contacto">
+            <div class="info-contacto">
+                <h2>¡CONTACTAME!</h2>
+                <div class="dato-contacto">
+                    <div class="icono-gris"></div>
+                    <p>Redes sociales @civalda_shop</p>
+                </div>
+                <div class="dato-contacto">
+                    <div class="icono-gris"></div>
+                    <p>Numero 7771161973</p>
+                </div>
+                <div class="dato-contacto">
+                    <div class="icono-gris"></div>
+                    <p>Correo civalda_shop@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="formulario-contacto">
+                <form action="https://formspree.io/f/mppdgynv" method="POST">
+                    <div class="fila">
+                        <div class="campo">
+                            <label>NOMBRE</label>
+                            <input type="text" name="nombre" required>
+                        </div>
+                        <div class="campo">
+                            <label>APELLIDO</label>
+                            <input type="text" name="apellido" required>
+                        </div>
+                    </div>
+                    <div class="fila">
+                        <div class="campo">
+                            <label>PAIS</label>
+                            <input type="text" name="pais">
+                        </div>
+                        <div class="campo">
+                            <label>CIUDAD</label>
+                            <input type="text" name="ciudad">
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label>CORREO ELECTRONICO</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <div class="campo">
+                        <label>MENSAJE</label>
+                        <textarea name="mensaje" rows="4" required></textarea>
+                    </div>
+                    <button type="submit">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
